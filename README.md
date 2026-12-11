@@ -1,18 +1,15 @@
 <div align="center">
 
-<img src="./assets/profile.svg" alt="Igor Neves: Software Engineer, Full Stack. Player card with live GitHub stats, contribution stage and tech stack" width="100%"/>
+<img src="./assets/profile.svg" width="100%" alt="Igor Neves, Software Engineer (Full Stack) at Hapvida in Fortaleza, Brazil. Live GitHub stats, contribution graph and tech stack: TypeScript, JavaScript, C#, Python, React, Next.js, Tailwind CSS, Figma, Node.js, NestJS, Prisma, Apache Kafka, RabbitMQ, PostgreSQL, MySQL, Docker, Linux, Nginx, Grafana, Vercel, Git, GitLab, VS Code and Unity."/>
 
 <br/><br/>
 
-Building web apps, integrations and automations with **Next.js, Node.js, TypeScript and C#**.<br/>
-Side quests in **game dev** 🎮 (Unity, NES Assembly)
-
-<br/>
-
-<p><a href="https://igorneves.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-igorneves.vercel.app-8f7bff?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a> <a href="https://www.linkedin.com/in/igor-neves-8ba5a8215/"><img src="https://img.shields.io/badge/LinkedIn-Igor_Neves-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a> <a href="mailto:igorneves0404@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hello-ef476f?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a></p>
+<p><a href="https://igorneves.vercel.app/"><img src="./assets/btn-portfolio.svg" width="32%" alt="Portfolio: igorneves.vercel.app"/></a> <a href="https://www.linkedin.com/in/igor-neves-8ba5a8215/"><img src="./assets/btn-linkedin.svg" width="32%" alt="LinkedIn: Igor Neves"/></a> <a href="mailto:igorneves0404@gmail.com"><img src="./assets/btn-email.svg" width="32%" alt="Email: igorneves0404@gmail.com"/></a></p>
 
 <br/><br/>
 
-<img src="https://komarev.com/ghpvc/?username=igaaoo&color=8f7bff&style=flat-square&label=PLAYERS+VISITED" alt="Profile views"/>
+Building web apps, integrations and automations with <b>Next.js, Node.js, TypeScript and C#</b>.<br/>Side quests in <b>game dev</b> 🎮 (Unity, NES Assembly)
+
+<img src="https://komarev.com/ghpvc/?username=igaaoo" width="1" height="1" alt=""/>
 
 </div>

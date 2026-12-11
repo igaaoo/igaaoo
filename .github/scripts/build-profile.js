@@ -160,6 +160,13 @@ async function loadData() {
     commits += c.totalCommitContributions + c.restrictedContributionsCount;
   }
 
+  let visitors = null;
+  try {
+    const svg = await (await fetch(`https://komarev.com/ghpvc/?username=${LOGIN}`)).text();
+    const m = svg.match(/>([\d,]+)<\/text>/);
+    if (m) visitors = Number(m[1].replace(/,/g, ''));
+  } catch { /* falls back to the year */ }
+
   let avatar = '';
   try {
     const res = await fetch(u.avatarUrl);
@@ -171,7 +178,7 @@ async function loadData() {
     name: u.name || LOGIN,
     company: (u.company || 'FREELANCER').replace(/^@/, ''),
     location: u.location || 'EARTH',
-    avatar, xp, commits,
+    avatar, xp, commits, visitors,
     followers: u.followers.totalCount,
     repos: u.repositories.totalCount,
     stars: u.repositories.nodes.reduce((a, r) => a + r.stargazerCount, 0),
@@ -221,7 +228,9 @@ function render(d, icons) {
     return `<polygon points="${pts}${W},${SCENE}" fill="${color}"/>`;
   };
   out.push(hills(150, 24, '#2a1a5c', 7), hills(162, 16, '#1a1040', 3));
-  out.push(px('1UP', 24, 22, 2, C.pink), px(String(new Date().getUTCFullYear()), 24, 42, 2, '#fff'));
+  out.push(d.visitors != null
+    ? px('VISITORS', 24, 22, 2, C.pink) + px(String(d.visitors).padStart(6, '0'), 24, 42, 2, '#fff')
+    : px('1UP', 24, 22, 2, C.pink) + px(String(new Date().getUTCFullYear()), 24, 42, 2, '#fff'));
   out.push(px('HI-SCORE', W - 24, 22, 2, C.pink, { anchor: 'end' }), px(String(d.xp).padStart(6, '0'), W - 24, 42, 2, '#fff', { anchor: 'end' }));
   const title = d.name.toUpperCase();
   out.push(`<g class="fl">${px(title, W / 2 + 4, 58, 7, '#3a1c71', { anchor: 'middle' })}${px(title, W / 2, 54, 7, 'url(#ttl)', { anchor: 'middle' })}</g>`);
@@ -340,6 +349,40 @@ ${out.join('\n')}
 `;
 }
 
+// ---------------------------------------------------------------- menu buttons
+// Each button is its own image (so each can be a link); they share one cycle so the
+// selection cursor seems to hop from one to the next.
+const BUTTONS = [
+  ['portfolio', 'PORTFOLIO', C.accent, ['#########', '#.......#', '#.......#', '#.......#', '#.......#', '#########', '....#....', '..#####..']],
+  ['linkedin', 'LINKEDIN', '#4aa3ff', ['#########', '##.######', '#########', '##.#...##', '##.#.#.##', '##.#.#.##', '##.#.#.##', '#########', '#########']],
+  ['email', 'EMAIL', C.pink, ['#########', '##.....##', '#.#...#.#', '#..#.#..#', '#...#...#', '#.......#', '#########']],
+];
+
+function button(i) {
+  const [, label, color, icon] = BUTTONS[i];
+  const W = 270, H = 60, T = 3.6, iconY = Math.round((H - icon.length * 3) / 2);
+  const lx = 66, ly = Math.round((H - 21) / 2);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges">
+<style>
+.sel{opacity:0;animation:sel ${T}s steps(1) infinite;animation-delay:${(i * T / BUTTONS.length).toFixed(2)}s}
+@keyframes sel{0%{opacity:1}${(100 / BUTTONS.length).toFixed(3)}%,100%{opacity:0}}
+.bl{animation:bl .6s steps(1) infinite}@keyframes bl{0%{opacity:1}50%{opacity:0}}
+</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.panel2}"/><stop offset="1" stop-color="${C.ink}"/></linearGradient></defs>
+<rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" rx="8" fill="url(#bg)" stroke="${C.line}" stroke-width="3"/>
+<rect x="8" y="6" width="${W - 16}" height="2" fill="#fff" opacity=".12"/>
+<rect x="8" y="${H - 8}" width="${W - 16}" height="2" fill="#000" opacity=".35"/>
+${sprite(icon, { '#': color }, 22, iconY, 3)}
+${px(label, lx, ly, 3, '#fff')}
+<g class="sel">
+  <rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" rx="8" fill="none" stroke="${C.gold}" stroke-width="3"/>
+  ${px(label, lx, ly, 3, C.gold)}
+  <g class="bl">${px('>', W - 22, ly, 3, C.gold, { anchor: 'end' })}</g>
+</g>
+</svg>
+`;
+}
+
 // ---------------------------------------------------------------- main
 (async () => {
   if (!TOKEN) throw new Error('GITHUB_TOKEN is required');
@@ -349,5 +392,6 @@ ${out.join('\n')}
   })]);
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, render(d, icons));
+  BUTTONS.forEach(([id], i) => fs.writeFileSync(path.join(path.dirname(OUT), `btn-${id}.svg`), button(i)));
   console.log(`Built profile.svg: ${d.xp} XP, level ${levelFor(d.xp).lv}`);
 })().catch((e) => { console.error(e); process.exit(1); });
