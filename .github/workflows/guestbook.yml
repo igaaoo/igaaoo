@@ -1,0 +1,60 @@
+name: Guestbook
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+# Signatures are processed one at a time, so two visitors never clash on the README.
+concurrency:
+  group: guestbook
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    if: startsWith(github.event.issue.title, 'guestbook|')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Add signature
+        id: sign
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: node .github/scripts/guestbook.js
+
+      - name: Commit README
+        if: steps.sign.outputs.result == 'signed'
+        env:
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md guestbook.json
+          git commit -m "guestbook: signed by @$ISSUE_USER"
+          git pull --rebase
+          git push
+
+      - name: Reply and close issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+          RESULT: ${{ steps.sign.outputs.result }}
+        run: |
+          case "$RESULT" in
+            signed)    MSG="Thanks for signing the guestbook! 🎉 Your message is now on the profile." ;;
+            duplicate) MSG="You've already signed today. Come back tomorrow! 😄" ;;
+            *)         MSG="Hmm, I couldn't read that one. Please use one of the buttons in the README. 🙏" ;;
+          esac
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$MSG"
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"
+          gh issue lock "$ISSUE" --repo "$GITHUB_REPOSITORY" || true

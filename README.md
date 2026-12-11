@@ -64,6 +64,20 @@ Full Stack Developer with expertise in modern technologies like Next.js, React, 
 
 [![igaaoo](https://github-readme-stats.vercel.app/api?username=igaaoo&theme=tokyonight)](https://github.com/igaaoo/)
 
+<h3> :book: &nbsp;Guestbook: </h3>
+
+Passing by? Leave a mark! Pick a message, then hit **Create** on the page that opens.
+
+| [👋 Say hi](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Cwave&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%F0%9F%91%8B) | [⭐ Love your profile](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Cstar&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%E2%AD%90) | [☕ Let's grab a coffee](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Ccoffee&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%E2%98%95) |
+|:---:|:---:|:---:|
+| [🤝 **Let's work together**](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Cwork&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%F0%9F%A4%9D) | [🚀 **Cool code**](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Ccode&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%F0%9F%9A%80) | [🔥 **This is fire**](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Cfire&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%F0%9F%94%A5) |
+
+<!-- GUESTBOOK:START -->
+<p align="center"><i>No signatures yet. Be the first!</i></p>
+<!-- GUESTBOOK:END -->
+
+<br/>
+
 <h3> :earth_americas: &nbsp;Contact me: </h3> 
 
 [![Linkedin: IgorNeves](https://img.shields.io/badge/-IgorNeves-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/igor-neves-8ba5a8215/)](https://www.linkedin.com/in/igor-neves-8ba5a8215/)
