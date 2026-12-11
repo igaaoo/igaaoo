@@ -6,7 +6,7 @@
 
 <p><a href="https://igorneves.vercel.app/"><img src="./assets/btn-portfolio.svg" width="32%" alt="Portfolio: igorneves.vercel.app"/></a> <a href="https://www.linkedin.com/in/igor-neves-8ba5a8215/"><img src="./assets/btn-linkedin.svg" width="32%" alt="LinkedIn: Igor Neves"/></a> <a href="mailto:igorneves0404@gmail.com"><img src="./assets/btn-email.svg" width="32%" alt="Email: igorneves0404@gmail.com"/></a></p>
 
-<br/><br/>
+<br/>
 
 Building web apps, integrations and automations with <b>Next.js, Node.js, TypeScript and C#</b>.<br/>Side quests in <b>game dev</b> 🎮 (Unity, NES Assembly)
 
