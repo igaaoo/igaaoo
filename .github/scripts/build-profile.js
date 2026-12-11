@@ -64,6 +64,7 @@ const FONT = {
   ':': ['.....', '.##..', '.##..', '.....', '.##..', '.##..', '.....'],
   '/': ['.....', '....#', '...#.', '..#..', '.#...', '#....', '.....'],
   '>': ['.#...', '..#..', '...#.', '....#', '...#.', '..#..', '.#...'],
+  '#': ['.#.#.', '#####', '.#.#.', '.#.#.', '#####', '.#.#.', '.....'],
   '+': ['.....', '..#..', '..#..', '#####', '..#..', '..#..', '.....'],
 };
 
@@ -451,6 +452,82 @@ function replaceSection(md, name, content) {
   return md.slice(0, a + start.length) + '\n' + content + '\n' + md.slice(b);
 }
 
+// ---------------------------------------------------------------- inventory.svg
+// [skillicons id, display name, category]
+const ITEMS = [
+  ['ts', 'TYPESCRIPT', 'LANGUAGE'], ['js', 'JAVASCRIPT', 'LANGUAGE'], ['cs', 'C#', 'LANGUAGE'], ['py', 'PYTHON', 'LANGUAGE'],
+  ['react', 'REACT', 'FRONTEND'], ['nextjs', 'NEXT.JS', 'FRONTEND'], ['tailwind', 'TAILWIND CSS', 'FRONTEND'], ['figma', 'FIGMA', 'FRONTEND'],
+  ['nodejs', 'NODE.JS', 'BACKEND'], ['nestjs', 'NESTJS', 'BACKEND'], ['prisma', 'PRISMA', 'BACKEND'], ['kafka', 'APACHE KAFKA', 'BACKEND'],
+  ['rabbitmq', 'RABBITMQ', 'BACKEND'], ['postgres', 'POSTGRESQL', 'DATABASE'], ['mysql', 'MYSQL', 'DATABASE'], ['docker', 'DOCKER', 'DEVOPS'],
+  ['linux', 'LINUX', 'DEVOPS'], ['nginx', 'NGINX', 'DEVOPS'], ['grafana', 'GRAFANA', 'DEVOPS'], ['vercel', 'VERCEL', 'DEVOPS'],
+  ['git', 'GIT', 'TOOLS'], ['gitlab', 'GITLAB', 'TOOLS'], ['vscode', 'VS CODE', 'TOOLS'], ['unity', 'UNITY', 'GAME DEV'],
+];
+const CATEGORY_COLORS = {
+  LANGUAGE: C.pink, FRONTEND: C.teal, BACKEND: C.accent, DATABASE: C.gold, DEVOPS: '#ff9f68', TOOLS: '#7ee0ff', 'GAME DEV': '#b8f27c',
+};
+
+async function loadIcons() {
+  return Promise.all(ITEMS.map(async ([id]) => {
+    const res = await fetch(`https://skillicons.dev/icons?i=${id}`);
+    if (!res.ok) throw new Error(`icon ${id}: ${res.status}`);
+    return `data:image/svg+xml;base64,${Buffer.from(await res.text()).toString('base64')}`;
+  }));
+}
+
+function inventory(icons) {
+  const W = 850, cols = 12, slot = 56, pitch = 64, step = 1.1;
+  const gx = Math.round((W - (cols * pitch - (pitch - slot))) / 2), gy = 58;
+  const rows = Math.ceil(ITEMS.length / cols);
+  const boxY = gy + rows * pitch + 8, H = boxY + 62;
+  const T = (ITEMS.length * step).toFixed(1);
+  const slotPos = (i) => [gx + (i % cols) * pitch, gy + Math.floor(i / cols) * pitch];
+
+  let slots = '', descs = '', cursorFrames = '', descRules = '';
+  ITEMS.forEach(([, name, cat], i) => {
+    const [x, y] = slotPos(i), color = CATEGORY_COLORS[cat];
+    slots += `<rect x="${x}" y="${y}" width="${slot}" height="${slot}" rx="4" fill="${C.ink}" stroke="${color}" stroke-opacity=".55" stroke-width="2"/>` +
+      `<rect x="${x + slot - 8}" y="${y + 4}" width="4" height="4" fill="${color}"/>` +
+      `<image x="${x + 8}" y="${y + 8}" width="${slot - 16}" height="${slot - 16}" href="${icons[i]}" xlink:href="${icons[i]}"/>`;
+    const a = ((i / ITEMS.length) * 100).toFixed(3);
+    cursorFrames += `${a}%{transform:translate(${x - 5}px,${y - 5}px)}`;
+    descs += `<g class="d" style="animation-delay:${(i * step).toFixed(1)}s${i === 0 ? '' : ';opacity:0'}">` +
+      px('>', gx + 16, boxY + 20, 2, C.gold, { extra: 'class="bl"' }) + px(name, gx + 40, boxY + 20, 2, '#fff') +
+      px(cat, W - gx - 16, boxY + 20, 2, color, { anchor: 'end' }) + '</g>';
+  });
+  descRules = `@keyframes d{0%{opacity:1}${((1 / ITEMS.length) * 100).toFixed(3)}%,100%{opacity:0}}`;
+
+  return `${svgOpen(W, H)}
+<style>
+  .cur{animation:cur ${T}s steps(1) infinite}
+  @keyframes cur{${cursorFrames}100%{transform:translate(${slotPos(0)[0] - 5}px,${slotPos(0)[1] - 5}px)}}
+  .d{animation:d ${T}s steps(1) infinite}
+  ${descRules}
+  .bl{animation:bl 1s steps(1) infinite}
+  @keyframes bl{0%,60%{opacity:1}61%,100%{opacity:0}}
+</style>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.panel2}"/><stop offset="1" stop-color="${C.ink}"/></linearGradient>
+  <clipPath id="clip"><rect width="${W}" height="${H}" rx="10"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+  <rect width="${W}" height="${H}" fill="url(#bg)"/>
+  ${px('INVENTORY', gx, 22, 2, C.pink)}
+  ${px(`${ITEMS.length}/${ITEMS.length}`, gx + textWidth('INVENTORY', 2) + 14, 22, 2, '#fff')}
+  ${slots}
+  <g class="cur" style="transform:translate(${slotPos(0)[0] - 5}px,${slotPos(0)[1] - 5}px)">
+    <rect x="0" y="0" width="${slot + 10}" height="${slot + 10}" rx="6" fill="none" stroke="#fff" stroke-width="3"/>
+    <rect x="-3" y="-3" width="10" height="10" fill="${C.gold}"/><rect x="${slot + 3}" y="-3" width="10" height="10" fill="${C.gold}"/>
+    <rect x="-3" y="${slot + 3}" width="10" height="10" fill="${C.gold}"/><rect x="${slot + 3}" y="${slot + 3}" width="10" height="10" fill="${C.gold}"/>
+  </g>
+  <rect x="${gx}" y="${boxY}" width="${W - gx * 2}" height="46" rx="4" fill="${C.ink}" stroke="${C.line}" stroke-width="2"/>
+  ${descs}
+  ${scanlines(W, H)}
+</g>
+${frame(W, H)}
+</svg>
+`;
+}
+
 // ---------------------------------------------------------------- main
 (async () => {
   if (!TOKEN) throw new Error('GITHUB_TOKEN is required');
@@ -459,6 +536,11 @@ function replaceSection(md, name, content) {
   fs.writeFileSync(path.join(ASSETS, 'header.svg'), header(d));
   fs.writeFileSync(path.join(ASSETS, 'player.svg'), player(d));
   fs.writeFileSync(path.join(ASSETS, 'world.svg'), world(d));
+  try {
+    fs.writeFileSync(path.join(ASSETS, 'inventory.svg'), inventory(await loadIcons()));
+  } catch (e) {
+    console.warn(`Inventory kept as is: ${e.message}`); // icon service down: keep yesterday's image
+  }
   const md = fs.readFileSync(README, 'utf8');
   fs.writeFileSync(README, replaceSection(md, 'ADVENTURE', adventureLog(d.recent, d.events)));
   console.log(`Built profile: ${d.totals.contributions} XP, level ${levelFor(d.totals.contributions).lv}`);

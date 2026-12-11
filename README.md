@@ -15,17 +15,12 @@ Currently at **Hapvida** · Fortaleza, Brazil 🇧🇷 · Side quests in **game 
 
 <img src="./assets/world.svg" alt="Contribution graph as a game stage" width="100%"/>
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,nestjs,cs,py,tailwind,prisma,postgres,mysql,kafka,rabbitmq,docker,linux,nginx,git,gitlab,grafana,vercel,unity,figma,vscode&perline=12" alt="Tech stack"/>
-</p>
+<img src="./assets/inventory.svg" alt="Inventory: tech stack" width="100%"/>
 
-<p align="left">
+<div align="center">
   <a href="https://igorneves.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-igorneves.vercel.app-8f7bff?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
   <a href="https://www.linkedin.com/in/igor-neves-8ba5a8215/"><img src="https://img.shields.io/badge/LinkedIn-Igor_Neves-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="mailto:igorneves0404@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hello-ef476f?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-</p>
-
-<div align="center">
+  <br/><br/>
   <img src="https://komarev.com/ghpvc/?username=igaaoo&color=8f7bff&style=flat-square&label=PLAYERS+VISITED" alt="Profile views"/>
-  <br/>
 </div>
