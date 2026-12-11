@@ -13,15 +13,11 @@ Currently at **Hapvida** · Fortaleza, Brazil 🇧🇷 · Side quests in **game 
 
 <img src="./assets/player.svg" alt="Player card with live GitHub stats" width="100%"/>
 
-## 🎒 Inventory
+<img src="./assets/world.svg" alt="Contribution graph as a game stage" width="100%"/>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,nestjs,cs,py,tailwind,prisma,postgres,mysql,kafka,rabbitmq,docker,linux,nginx,git,gitlab,grafana,vercel,unity,figma,vscode&perline=12" alt="Tech stack"/>
 </p>
-
-<sub>Also equipped with: Oracle · PM2 · n8n · Zapier · REST integrations · Scrum · English C1</sub>
-
-<img src="./assets/world.svg" alt="Contribution graph as a game stage" width="100%"/>
 
 <p align="left">
   <a href="https://igorneves.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-igorneves.vercel.app-8f7bff?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
