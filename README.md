@@ -1,72 +1,67 @@
+<div align="center">
 
-<h3> About me: </h3>
-
-Full Stack Developer with expertise in modern technologies like Next.js, React, Node.js, Typescript, and C#. Throughout my career, I have focused on delivering scalable and efficient solutions to meet complex requirements, with a strong emphasis on automation, system integrations, and process optimization.
-
-〉Full Stack Development (Next.js, React, Node.js)<br/>
-〉System Integrations (REST APIs, NBS, Suri, Holmes, Zapier, Infosimples, Google)<br/>
-〉Databases (Oracle, MySQL, PostgreSQL)<br/>
-〉Code Versioning (Git, Gitlab, Github, Plastic SCM)<br/>
-〉Agile Methodologies (SCRUM)<br/>
-〉Microservices, Automation, and Infrastructure (Linux, PM2)<br/>
-〉Advanced English (C1 - EF SET)<br/>
-
-<br/>
-<h3> :rocket: &nbsp;My Skills: </h3>
-
-  ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
-  ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white)
-  ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-  ![CSS](https://img.shields.io/badge/CSS-239120?&style=for-the-badge&logo=css3&logoColor=white)
-  
-  ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
-  ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white)
-  
-  ![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white)
-  ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-  
-  ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
-
-  ![Oracle](https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white)
-  ![MySQL](https://img.shields.io/badge/mysql-%2300f.svg?style=for-the-badge&logo=mysql&logoColor=white)
-  
-<br/>
-
-<h3>⚙ Development tools: </h3>
-
-  ![Visual Studio Code](https://img.shields.io/badge/Visual%20Studio%20Code-0078d7.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white) 
-  ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=#00C7B7)
-  ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
-  
-  ![Windows](https://img.shields.io/badge/Windows-017AD7?style=for-the-badge&logo=windows&logoColor=white)
-  ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-  ![Unity](https://img.shields.io/badge/Unity-100000?style=for-the-badge&logo=unity&logoColor=white)
-
-  ![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white)
-  ![Apache](https://img.shields.io/badge/apache-%23D42029.svg?style=for-the-badge&logo=apache&logoColor=white)
-
-  ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white)
-  ![Notion](https://img.shields.io/badge/Notion-%23000000.svg?style=for-the-badge&logo=notion&logoColor=white) 
-  
-
-  
- 
-<br/>
-
-<h3>Private Gitlab Commits: </h3>
-
-![image](https://github.com/user-attachments/assets/40b81d21-9b4e-4d94-ab83-5b0e62f74fc6)
-
-
-
+<img src="./assets/header.svg" alt="Igor Neves: Software Engineer, Full Stack" width="100%"/>
 
 <br/>
 
-[![igaaoo](https://github-readme-stats.vercel.app/api?username=igaaoo&theme=tokyonight)](https://github.com/igaaoo/)
+**Software Engineer** building web apps, integrations and automations with **Next.js, Node.js, TypeScript and C#**.<br/>
+Currently at **Hapvida** · Fortaleza, Brazil 🇧🇷 · Side quests in **game dev** (Unity, NES Assembly)
 
-<h3> :book: &nbsp;Guestbook: </h3>
+</div>
 
-Passing by? Leave a mark! Pick a message, then hit **Create** on the page that opens.
+<br/>
+
+## 🧙 Player 1
+
+<img src="./assets/player.svg" alt="Player card with live GitHub stats" width="100%"/>
+
+<sub>Level, XP and stats are real: computed every day from my GitHub contributions. 1 contribution = 1 XP.</sub>
+
+## 🗺️ Quest Log
+
+| Rarity | Quest | What it does | Loot |
+|:---:|---|---|---|
+| 🟡 **LEGENDARY** | 🖥️ [**Janshare**](https://github.com/igaaoo/Janshare) | Lightweight peer-to-peer screen sharing | `TypeScript` `P2P` |
+| 🟣 **EPIC** | 🔎 [**Eve Agent**](https://github.com/igaaoo/Eve-Agent-Gitlab-Code-Reviewer) | Code review agent for GitLab, with specialized sub-agents | `TypeScript` `AI Agents` |
+| 🟣 **EPIC** | 🧙‍♂️ [**nesaph-nes**](https://github.com/igaaoo/nesaph-nes) | A roguelike ROM for the NES, written in Assembly | `Assembly` `NES` |
+| 🔵 **RARE** | 🚗 [**nest-kafka-dc**](https://github.com/igaaoo/nest-kafka-dc) | Vehicle platform on NestJS microservices talking through Kafka | `NestJS` `Kafka` `Prisma` |
+| 🔵 **RARE** | 🖱️ [**Smart-Click-Filter**](https://github.com/igaaoo/Smart-Click-Filter) | Tray app that blocks accidental double clicks from worn mice | `Python` `Windows` |
+| 🔵 **RARE** | 🚀 [**dev-portfolio**](https://github.com/igaaoo/dev-portfolio) | Neo-brutalist portfolio with live GitHub stats and EN/PT switch | `Next.js` `TypeScript` |
+
+## 🎒 Inventory
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,nestjs,cs,py,tailwind,prisma,postgres,mysql,kafka,rabbitmq,docker,linux,nginx,git,gitlab,grafana,vercel,unity,figma,vscode&perline=12" alt="Tech stack"/>
+</p>
+
+<sub>Also equipped with: Oracle · PM2 · n8n · Zapier · REST integrations · Scrum · English C1</sub>
+
+## ⚔️ Stage 2026
+
+<img src="./assets/world.svg" alt="Contribution graph as a game stage" width="100%"/>
+
+<details>
+<summary>🔒 <b>Secret level:</b> private GitLab commits</summary>
+<br/>
+
+![Private GitLab contributions](https://github.com/user-attachments/assets/40b81d21-9b4e-4d94-ab83-5b0e62f74fc6)
+
+</details>
+
+## 📜 Adventure Log
+
+<!-- ADVENTURE:START -->
+⚔️ Leveled up [Smart-Click-Filter](https://github.com/igaaoo/Smart-Click-Filter) <sub>🖱️ Tray app that blocks accidental double clicks from worn mice</sub> <sub>· Dec 11</sub><br/>
+⚔️ Leveled up [Janshare](https://github.com/igaaoo/Janshare) <sub>🖥️ Lightweight peer-to-peer screen sharing</sub> <sub>· Nov 17</sub><br/>
+🏆 Released `v1.0.4` of [Janshare](https://github.com/igaaoo/Janshare) <sub>· Nov 17</sub><br/>
+⚔️ Leveled up [lovecraftpets-steam-page](https://github.com/igaaoo/lovecraftpets-steam-page) <sub>🐙 Lovecraft Pets steam page demo</sub> <sub>· Sep 29</sub><br/>
+⚔️ Leveled up [the-internet-billboard](https://github.com/igaaoo/the-internet-billboard) <sub>💸 Pay to anounce your brand on the internet's only billboard</sub> <sub>· Aug 28</sub><br/>
+⚔️ Leveled up [dev-portfolio](https://github.com/igaaoo/dev-portfolio) <sub>🚀 Personal portfolio built with Next.js. Neo-brutalist design, live GitHub stats, and instant EN/PT language switching.</sub> <sub>· Aug 20</sub><br/>
+<!-- ADVENTURE:END -->
+
+## 📖 Guestbook
+
+Passing by, traveler? Leave your mark! Pick a message, then hit **Create** on the page that opens.
 
 | [👋 Say hi](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Cwave&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%F0%9F%91%8B) | [⭐ Love your profile](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Cstar&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%E2%AD%90) | [☕ Let's grab a coffee](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Ccoffee&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%E2%98%95) |
 |:---:|:---:|:---:|
@@ -78,12 +73,16 @@ Passing by? Leave a mark! Pick a message, then hit **Create** on the page that o
 <sub>📖 1 signature from 1 visitor so far</sub>
 <!-- GUESTBOOK:END -->
 
-<br/>
+## 💾 Save Point
 
-<h3> :earth_americas: &nbsp;Contact me: </h3> 
+<p align="left">
+  <a href="https://igorneves.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-igorneves.vercel.app-8f7bff?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
+  <a href="https://www.linkedin.com/in/igor-neves-8ba5a8215/"><img src="https://img.shields.io/badge/LinkedIn-Igor_Neves-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="mailto:igorneves0404@gmail.com"><img src="https://img.shields.io/badge/Email-Say_hello-ef476f?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+</p>
 
-[![Linkedin: IgorNeves](https://img.shields.io/badge/-IgorNeves-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/igor-neves-8ba5a8215/)](https://www.linkedin.com/in/igor-neves-8ba5a8215/)
-[![Gmail Badge](https://img.shields.io/badge/-igorneves0404@gmail.com-006bed?style=flat-square&logo=Gmail&logoColor=white&link=mailto:igorneves0404@gmail.com)](mailto:igorneves0404@gmail.com)
-[![GitHub SEU NOME]( https://img.shields.io/github/followers/igaaoo?label=follow&style=social)](https://github.com/igaaoo)
-
-![](https://komarev.com/ghpvc/?username=igaaoo&color=006bed)
+<div align="center">
+  <img src="https://komarev.com/ghpvc/?username=igaaoo&color=8f7bff&style=flat-square&label=PLAYERS+VISITED" alt="Profile views"/>
+  <br/>
+  <sub>🎮 The header, player card and stage are drawn from scratch and refreshed daily by my own GitHub Action.</sub>
+</div>

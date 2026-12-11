@@ -8,11 +8,6 @@ permissions:
   contents: write
   issues: write
 
-# Signatures are processed one at a time, so two visitors never clash on the README.
-concurrency:
-  group: guestbook
-  cancel-in-progress: false
-
 jobs:
   sign:
     if: startsWith(github.event.issue.title, 'guestbook|')
@@ -24,24 +19,26 @@ jobs:
         with:
           node-version: 20
 
-      - name: Add signature
+      - name: Add signature and commit
         id: sign
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
-        run: node .github/scripts/guestbook.js
-
-      - name: Commit README
-        if: steps.sign.outputs.result == 'signed'
-        env:
-          ISSUE_USER: ${{ github.event.issue.user.login }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md guestbook.json
-          git commit -m "guestbook: signed by @$ISSUE_USER"
-          git pull --rebase
-          git push
+          # Re-apply on top of the latest main and retry, so simultaneous signatures never get lost.
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            RESULT=$(GITHUB_OUTPUT= node .github/scripts/guestbook.js | sed -n 's/^result=//p')
+            [ "$RESULT" != "signed" ] && break
+            git add README.md guestbook.json
+            git commit -q -m "guestbook: signed by @$ISSUE_USER"
+            if git push -q origin HEAD:main; then break; fi
+            RESULT=failed
+            sleep $((RANDOM % 6 + 2))
+          done
+          echo "result=$RESULT" >> "$GITHUB_OUTPUT"
 
       - name: Reply and close issue
         if: always()
@@ -53,7 +50,8 @@ jobs:
           case "$RESULT" in
             signed)    MSG="Thanks for signing the guestbook! 🎉 Your message is now on the profile." ;;
             duplicate) MSG="You've already signed today. Come back tomorrow! 😄" ;;
-            *)         MSG="Hmm, I couldn't read that one. Please use one of the buttons in the README. 🙏" ;;
+            invalid)   MSG="Hmm, I couldn't read that one. Please use one of the buttons in the README. 🙏" ;;
+            *)         MSG="Something went wrong on my side. Please try again in a few minutes! 🛠️" ;;
           esac
           gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$MSG"
           gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"

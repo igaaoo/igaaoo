@@ -1,0 +1,48 @@
+name: Profile
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # every day, 00:17 in Fortaleza
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/scripts/build-profile.js
+      - .github/workflows/profile.yml
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build and commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Rebuild on top of the latest main, retrying if a guestbook signature lands meanwhile.
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node .github/scripts/build-profile.js
+            git add assets README.md
+            if git diff --cached --quiet; then echo "Nothing changed"; break; fi
+            git commit -q -m "profile: daily refresh"
+            if git push -q origin HEAD:main; then break; fi
+            sleep $((RANDOM % 6 + 2))
+          done
+
+      # GitHub pauses scheduled workflows after 60 days without repo activity; this keeps it on.
+      - name: Keep schedule alive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow enable profile.yml --repo "$GITHUB_REPOSITORY" || true
