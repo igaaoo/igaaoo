@@ -11,8 +11,6 @@ Currently at **Hapvida** · Fortaleza, Brazil 🇧🇷 · Side quests in **game 
 
 <br/>
 
-## 🧙 Player 1
-
 <img src="./assets/player.svg" alt="Player card with live GitHub stats" width="100%"/>
 
 <sub>Level, XP and stats are real: computed every day from my GitHub contributions. 1 contribution = 1 XP.</sub>
