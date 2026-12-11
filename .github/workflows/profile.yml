@@ -34,7 +34,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             node .github/scripts/build-profile.js
-            git add assets README.md
+            git add assets .github/scripts/icons.json
             if git diff --cached --quiet; then echo "Nothing changed"; break; fi
             git commit -q -m "profile: daily refresh"
             if git push -q origin HEAD:main; then break; fi
