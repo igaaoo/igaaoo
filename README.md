@@ -73,7 +73,9 @@ Passing by? Leave a mark! Pick a message, then hit **Create** on the page that o
 | [🤝 **Let's work together**](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Cwork&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%F0%9F%A4%9D) | [🚀 **Cool code**](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Ccode&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%F0%9F%9A%80) | [🔥 **This is fire**](https://github.com/igaaoo/igaaoo/issues/new?title=guestbook%7Cfire&body=Just%20click%20%22Create%22%20below%20%E2%80%94%20your%20message%20is%20already%20chosen!%20%F0%9F%94%A5) |
 
 <!-- GUESTBOOK:START -->
-<p align="center"><i>No signatures yet. Be the first!</i></p>
+<img src="https://github.com/igaaoo.png?size=40" width="20" height="20" align="center"> <b><a href="https://github.com/igaaoo">@igaaoo</a></b> stopped by to say hi 👋 <sub>· Dec 11, 2026</sub><br/>
+
+<sub>📖 1 signature from 1 visitor so far</sub>
 <!-- GUESTBOOK:END -->
 
 <br/>
